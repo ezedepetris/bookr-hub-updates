@@ -1,6 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { getDictionary, getUpdates } from "./lib/dictionary";
+
+// One URL for the changelog, as the update pages do: ?locale= variants are the
+// same page in another language (or, for any locale but es, the same English page).
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://updates.bookrhub.com/",
+    languages: {
+      en: "https://updates.bookrhub.com/?locale=en",
+      es: "https://updates.bookrhub.com/?locale=es",
+    },
+  },
+};
 
 interface PageProps {
   searchParams: Promise<{ locale?: string }>;
